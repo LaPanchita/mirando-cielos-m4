@@ -84,4 +84,13 @@
   box-shadow: 0 25px 50px rgba(0, 0, 0, 0.18), 0 0 40px rgba(126, 207, 162, 0.6);
   transform: scale(1.05);
   position: relative;
+}
+
+.place-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.place-card--active {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+  border: 2px solid #b7e4c7;
 }/*# sourceMappingURL=main.css.map */
