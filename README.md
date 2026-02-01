@@ -1,60 +1,76 @@
-# Mirando Cielos 🌥️
+# Mirando Cielos 🌥️  
+*Módulo 4 – Lógica y Estadísticas en JavaScript*
 
-Aplicación frontend de clima desarrollada como parte del **Módulo 3 – Interfaz y Estilos**.
-La app presenta el clima de distintas ciudades de Chile con una estética suave y
-fantástica, inspirada en la observación del cielo y la atmósfera.
+Aplicación frontend de clima que muestra información climática de distintas
+ciudades de Chile.  
+En este módulo el foco está en la *lógica JavaScript*, el manejo de datos,
+el cálculo de estadísticas semanales y la actualización dinámica del DOM.
+
+---
 
 ## 🌈 Temática
-Clima de fantasía para ciudades reales de Chile.
-La aplicación busca transmitir una sensación calmada y visualmente amable,
-manteniendo datos climáticos simples y claros.
+Clima de fantasía aplicado a ciudades reales de Chile, manteniendo una
+experiencia visual suave y clara mientras se refuerza la lógica de programación.
 
-## 🧱 Tecnologías utilizadas
-- HTML5 semántico
-- Bootstrap 5 (grid y componentes)
-- SASS (preprocesador CSS)
-- Metodología BEM para organización de estilos
-- JavaScript básico (interacción mínima)
+---
 
-## 🎨 Metodología de estilos
-Se utiliza la metodología **BEM (Block, Element, Modifier)** para mantener
-los estilos organizados, escalables y fáciles de mantener.
+## 🧱 Modelado de datos
+Los datos climáticos están definidos en JavaScript mediante un arreglo de objetos:
 
-Ejemplos de clases:
-- `.weather-app`
-- `.weather-app__header`
-- `.place-card`
-- `.place-card__temp`
-- `.place-card--sunny`
+- lugares: arreglo principal.
+- Cada lugar contiene:
+  - id
+  - nombre
+  - tempActual
+  - estadoActual
+  - pronosticoSemanal: arreglo con objetos { dia, min, max, estado }.
 
-## 🗂️ Estructura SASS
+No se utiliza ninguna API externa; todos los datos están definidos en el código.
 
-/scss
-  /base
-    _variables.scss
-    _mixins.scss
-  /layout
-    _layout.scss
-  /components
-    _place-card.scss
-  main.scss
+---
 
-- `variables`: colores, tipografías y tamaños
-- `mixins`: estilos reutilizables
-- `layout`: estructura general de la app
-- `components`: estilos de componentes individuales
+## 📊 Lógica y estadísticas
+A partir del pronóstico semanal, la aplicación calcula dinámicamente:
 
-El archivo `main.scss` importa todos los parciales y se compila a `css/main.css`.
+- Temperatura mínima de la semana
+- Temperatura máxima de la semana
+- Temperatura promedio semanal
+- Estado climático predominante
+- Resumen textual automático (ej: “Semana mayormente soleada”)
 
-## 📱 Responsividad
-- En pantallas pequeñas (≤ 420px): cards apiladas en una columna
-- En pantallas grandes (≥ 1024px): múltiples cards por fila usando Bootstrap Grid
+Todos los cálculos se realizan en JavaScript utilizando:
+- variables
+- ciclos
+- condicionales
+- funciones reutilizables
 
-## 🚀 Cómo ejecutar el proyecto
-1. Clonar o descargar el repositorio
-2. Abrir `index.html` en el navegador
-3. Para estilos:
-   - Ejecutar `sass scss/main.scss css/main.css --watch`
+---
+
+## 🧠 Funciones principales
+- obtenerLugarPorId(id): retorna un lugar según su identificador.
+- calcularEstadisticas(pronosticoSemanal): calcula mínimos, máximos,
+  promedio y genera un resumen semanal.
+- Funciones de renderizado para:
+  - cards en el Home
+  - vista de detalle con pronóstico y estadísticas.
+
+---
+
+## 🖥️ Interfaz
+- Vista Home con listado dinámico de ciudades.
+- Vista de detalle que se actualiza al seleccionar una ciudad.
+- El contenido se genera completamente desde JavaScript manipulando el DOM.
+
+---
+
+## 🧰 Tecnologías utilizadas
+- HTML5
+- CSS / SASS
+- Bootstrap
+- JavaScript (ES6)
+- Git & GitHub
+
+---
 
 ## 🔗 Repositorio
-https://github.com/LaPanchita/mirando-cielos-m3git
+https://github.com/LaPanchita/mirando-cielos-m4.git
